@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>路径卡 PathCard · 卡住了？看前人怎么过的</title>
+<meta name="description" content="把你卡住的那个具体问题，变成一张前人走过路径卡片——每一级都能点开真人原话。知乎黑客松 S3 · AI × 出海赛道。">
+<style>
+
+/* ── design tokens ─────────────────────────────── */
+:root {
+  --bg:       #FDFAE7;
+  --surface:  #FFFFFF;
+  --ink:      #111111;
+  --muted:    #6B6B6B;
+  --faint:    #9A9A9A;
+  --accent:   #1E2BFA;
+  --line:     rgba(30,43,250,.18);
+  --wash:     rgba(30,43,250,.04);
+  --tint:     rgba(30,43,250,.08);
+  --danger:   #B4451F;
+  --danger-bg:rgba(180,69,31,.07);
+  --r-sm:  8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --sh-card: 0 2px 12px rgba(30,43,250,.08), 0 0 0 1px var(--line);
+  --sh-float: 0 8px 32px rgba(17,17,17,.12), 0 0 0 1px var(--line);
+  --step-size: 44px;
+}
+*  { box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body {
+  background:var(--bg); color:var(--ink);
+  font-family:"Inter","Helvetica Neue",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+
+/* ── layout ───────────────────────────────────── */
+.page       { max-width:900px; margin:0 auto; padding:0 24px 100px; }
+.hero       { padding:52px 0 36px; text-align:center; }
+.result-wrap{ padding-top:28px; }
+
+/* ── typography ───────────────────────────────── */
+h1,h2,h3,.step-num,.brand-name,.lbl {
+  font-family:"Space Grotesk","Inter","PingFang SC","Microsoft YaHei",sans-serif;
+}
+h1 {
+  font-size:clamp(1.75rem, 5vw, 2.5rem);
+  font-weight:700; letter-spacing:-.025em; line-height:1.12;
+  margin-bottom:14px;
+}
+h2 { font-size:1.18rem; font-weight:600; letter-spacing:-.01em; }
+h3 { font-size:.95rem;  font-weight:600; }
+
+/* ── brand ────────────────────────────────────── */
+.brand { display:inline-flex; align-items:center; gap:9px; margin-bottom:28px; }
+.brand-icon {
+  width:34px; height:34px; border-radius:10px; background:var(--accent);
+  display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+}
+.brand-name { font-size:.95rem; font-weight:700; color:var(--ink); }
+.brand-tag  { font-size:.78rem; color:var(--muted); margin-left:3px; }
+
+/* ── hero eyebrow ─────────────────────────────── */
+.eyebrow {
+  display:inline-flex; align-items:center; gap:7px; margin-bottom:16px;
+  font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+  font-weight:600; color:var(--accent);
+  font-family:"Space Grotesk",sans-serif;
+}
+.eyebrow::before{ content:""; width:22px; height:1.5px; background:var(--accent); border-radius:1px; }
+.eyebrow::after { content:""; width:22px; height:1.5px; background:var(--accent); border-radius:1px; }
+
+/* ── sub-lede ─────────────────────────────────── */
+.lede { color:var(--muted); font-size:1rem; max-width:52ch; margin:0 auto 32px; line-height:1.7; }
+
+/* ── search box ───────────────────────────────── */
+.search-wrap {
+  position:relative; max-width:600px; margin:0 auto 14px;
+  box-shadow:var(--sh-float); border-radius:var(--r-lg);
+  background:var(--surface);
+}
+.search-wrap input {
+  width:100%; padding:16px 130px 16px 20px;
+  font-size:1rem; font-family:inherit; color:var(--ink);
+  background:transparent; border:none; outline:none; border-radius:var(--r-lg);
+}
+.search-wrap input::placeholder { color:var(--faint); }
+.search-btn {
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  padding:9px 20px; background:var(--accent); color:#fff; border:none;
+  border-radius:10px; font-size:.88rem; font-weight:600; cursor:pointer;
+  font-family:"Space Grotesk",sans-serif; transition:opacity .15s;
+  white-space:nowrap;
+}
+.search-btn:hover   { opacity:.88; }
+.search-btn:disabled{ opacity:.45; cursor:not-allowed; }
+
+/* chips */
+.chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:48px; }
+.chip  {
+  font-size:.8rem; padding:6px 13px; border-radius:999px;
+  border:1px solid var(--line); background:var(--wash); color:var(--muted);
+  cursor:pointer; transition:all .15s;
+}
+.chip:hover { border-color:var(--accent); color:var(--accent); background:var(--tint); }
+
+/* ── pain quotes (always visible) ─────────────── */
+.pains-section { margin-bottom:0; }
+.pains-title {
+  font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+  font-weight:600; color:var(--faint); font-family:"Space Grotesk",sans-serif;
+  text-align:center; margin-bottom:14px;
+}
+.pain-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.pain-card {
+  flex:1; min-width:200px; max-width:280px;
+  background:var(--surface); border-radius:var(--r-md);
+  box-shadow:var(--sh-card); padding:16px 18px;
+  display:flex; flex-direction:column; gap:9px;
+}
+.pain-card .pq {
+  font-size:.86rem; line-height:1.6; color:var(--ink);
+  flex:1;
+  display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;
+}
+.pain-card .pm { font-size:.74rem; color:var(--faint); }
+.pain-card .pm a { color:var(--accent); text-decoration:none; }
+
+/* ── loading bar ──────────────────────────────── */
+.load-bar { max-width:600px; margin:20px auto 0; display:none; }
+.load-bar.show { display:block; }
+.load-track {
+  height:2px; background:var(--wash); border-radius:1px; overflow:hidden; margin-bottom:8px;
+}
+.load-fill {
+  height:100%; width:25%; background:var(--accent); border-radius:1px;
+  animation:march .9s ease-in-out infinite;
+}
+@keyframes march { 0%{transform:translateX(-100%)} 100%{transform:translateX(420%)} }
+.load-label { font-size:.82rem; color:var(--muted); text-align:center; }
+
+/* ── notice banner ────────────────────────────── */
+.notice {
+  display:none; max-width:600px; margin:14px auto 0;
+  padding:11px 15px; border-radius:var(--r-sm); font-size:.83rem;
+  line-height:1.55; gap:9px; align-items:flex-start;
+}
+.notice.show  { display:flex; }
+.notice.info  { background:var(--wash);    border:1px solid var(--line);    color:var(--muted); }
+.notice.warn  { background:var(--danger-bg); border:1px solid rgba(180,69,31,.22); color:var(--danger); }
+.notice .n-ic { font-weight:700; flex:0 0 auto; }
+.notice b     { font-weight:600; }
+
+/* ── divider ──────────────────────────────────── */
+.divider { width:100%; height:1px; background:var(--line); margin:40px 0; }
+
+/* ── step rail ────────────────────────────────── */
+.rail {
+  display:flex; gap:0; align-items:stretch;
+  background:var(--surface); border-radius:var(--r-lg);
+  box-shadow:var(--sh-card); overflow:hidden; margin-bottom:0;
+}
+.step {
+  flex:1; display:flex; flex-direction:column; align-items:center;
+  gap:7px; padding:20px 12px 16px;
+  cursor:pointer; border:none; background:transparent;
+  position:relative; transition:background .15s;
+  border-right:1px solid var(--line);
+  font-family:inherit;
+}
+.step:last-child { border-right:none; }
+.step:hover { background:var(--wash); }
+.step.active { background:var(--tint); }
+.step.active::after {
+  content:""; position:absolute; bottom:0; left:0; right:0;
+  height:3px; background:var(--accent); border-radius:2px 2px 0 0;
+}
+.step-num {
+  width:var(--step-size); height:var(--step-size); border-radius:50%;
+  background:var(--wash); border:1.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.88rem; font-weight:700; color:var(--muted);
+  transition:all .15s; flex:0 0 auto;
+}
+.step.active .step-num { background:var(--accent); border-color:var(--accent); color:#fff; }
+.step-name { font-size:.85rem; font-weight:600; color:var(--muted); font-family:"Space Grotesk",sans-serif; }
+.step.active .step-name { color:var(--accent); }
+.step-line  { font-size:.75rem; color:var(--faint); line-height:1.4; text-align:center; max-width:90px; }
+
+/* ── detail panel ─────────────────────────────── */
+.detail-panel {
+  background:var(--surface); border-radius:0 0 var(--r-lg) var(--r-lg);
+  box-shadow:0 4px 20px rgba(30,43,250,.08), 0 0 0 1px var(--line);
+  margin-top:-1px; padding:28px 28px 24px;
+  display:none;
+}
+.detail-panel.show { display:block; }
+
+/* quote block */
+.big-quote {
+  background:var(--tint); border-left:4px solid var(--accent);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:16px 20px; margin-bottom:18px;
+}
+.big-quote .bq-text {
+  font-size:1.02rem; line-height:1.72; color:var(--ink); margin-bottom:10px;
+}
+.big-quote .bq-meta {
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+  font-size:.78rem; color:var(--muted);
+}
+.bq-meta .who  { font-weight:600; color:var(--ink); }
+.bq-meta .vtag { color:#1a7a3c; font-weight:600; font-size:.72rem; }
+.bq-meta a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--line); }
+.bq-meta a:hover { border-bottom-color:var(--accent); }
+
+/* detail body */
+.det-body { font-size:.9rem; color:var(--muted); line-height:1.72; margin-bottom:20px; }
+
+/* evidence */
+.evid-head {
+  font-size:.7rem; letter-spacing:.08em; text-transform:uppercase;
+  font-weight:600; color:var(--faint); font-family:"Space Grotesk",sans-serif;
+  margin-bottom:10px;
+}
+.evid-list { display:flex; gap:11px; flex-wrap:wrap; margin-bottom:22px; }
+.evid-card {
+  flex:1; min-width:200px; background:var(--wash); border:1px solid var(--line);
+  border-radius:var(--r-sm); padding:12px 14px;
+}
+.evid-card .ec-title { font-size:.86rem; font-weight:500; margin-bottom:5px; line-height:1.45; }
+.evid-card .ec-title a { color:var(--ink); text-decoration:none; }
+.evid-card .ec-title a:hover { color:var(--accent); }
+.evid-card .ec-snip  { font-size:.8rem; color:var(--muted); margin-bottom:6px; line-height:1.55; }
+.evid-card .ec-meta  { font-size:.74rem; color:var(--faint); display:flex; gap:8px; flex-wrap:wrap; }
+.evid-card .ec-meta .v { color:var(--accent); font-weight:500; }
+
+/* copy toggle */
+.copy-toggle {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:11px 20px; background:var(--accent); color:#fff;
+  border:none; border-radius:var(--r-sm); cursor:pointer;
+  font-size:.88rem; font-weight:600; font-family:"Space Grotesk",sans-serif;
+  transition:opacity .15s;
+}
+.copy-toggle:hover { opacity:.88; }
+.copy-toggle svg { transition:transform .2s; }
+.copy-toggle.open svg { transform:rotate(180deg); }
+
+/* inline copy box (expands in place) */
+.copy-box {
+  margin-top:16px; overflow:hidden;
+  max-height:0; transition:max-height .3s ease;
+}
+.copy-box.open { max-height:800px; }
+.copy-box-inner {
+  background:var(--wash); border:1px solid var(--line); border-radius:var(--r-md);
+  padding:0;
+}
+.copy-box-head {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  padding:14px 18px 10px; border-bottom:1px solid var(--line);
+}
+.copy-box-head .cbt { font-weight:600; font-size:.92rem; font-family:"Space Grotesk",sans-serif; }
+.copy-box-head .cbn { font-size:.78rem; color:var(--muted); margin-top:2px; }
+.copy-box pre {
+  padding:16px 18px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.78rem; line-height:1.7; white-space:pre-wrap; word-break:break-word;
+  color:var(--ink); max-height:360px; overflow:auto; margin:0;
+}
+.copy-box-foot {
+  display:flex; gap:10px; padding:12px 18px; border-top:1px solid var(--line);
+}
+.btn-sm {
+  padding:8px 16px; border-radius:var(--r-sm); font-size:.83rem; font-weight:600;
+  font-family:"Space Grotesk",sans-serif; cursor:pointer; transition:all .15s;
+}
+.btn-sm.pri { background:var(--accent); color:#fff; border:none; }
+.btn-sm.pri:hover { opacity:.88; }
+.btn-sm.sec { background:transparent; color:var(--muted); border:1px solid var(--line); }
+.btn-sm.sec:hover { border-color:var(--accent); color:var(--accent); }
+
+/* ── tip row ──────────────────────────────────── */
+.tip-row {
+  margin-top:16px; padding:12px 16px;
+  background:transparent; border:1px dashed var(--line); border-radius:var(--r-sm);
+  font-size:.84rem; color:var(--muted);
+}
+.tip-row b { color:var(--ink); font-weight:600; }
+.tip-row a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--line); }
+
+/* ── scene meta ───────────────────────────────── */
+.scene-meta {
+  display:flex; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap;
+}
+.lbl {
+  font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  font-weight:600; color:var(--accent); background:var(--tint);
+  border-radius:999px; padding:3px 10px;
+}
+.scene-meta h2 { font-size:1.08rem; }
+
+/* ── toast ────────────────────────────────────── */
+.toast {
+  position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(12px);
+  background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:10px;
+  font-size:.84rem; opacity:0; pointer-events:none; transition:all .22s; z-index:999;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ── footer ───────────────────────────────────── */
+footer {
+  margin-top:52px; padding-top:20px; border-top:1px solid var(--line);
+  color:var(--faint); font-size:.77rem; text-align:center; line-height:1.8;
+}
+footer a { color:var(--muted); text-decoration:none; }
+
+/* ── responsive ───────────────────────────────── */
+@media(max-width:640px) {
+  .page { padding:0 16px 80px; }
+  .hero { padding:36px 0 24px; }
+  h1 { font-size:1.75rem; }
+  .search-wrap input { padding-right:16px; padding-bottom:60px; }
+  .search-btn { position:static; transform:none; width:100%; margin-top:8px; border-radius:var(--r-sm); padding:12px 20px; }
+  .search-wrap { padding:14px; }
+  .pain-row { flex-direction:column; align-items:stretch; }
+  .pain-card { max-width:none; }
+  .rail { flex-direction:column; }
+  .step { flex-direction:row; justify-content:flex-start; padding:14px 16px; border-right:none; border-bottom:1px solid var(--line); }
+  .step:last-child { border-bottom:none; }
+  .step.active::after { left:0; right:auto; top:0; bottom:0; width:3px; height:auto; border-radius:2px 0 0 2px; }
+  .step-line { text-align:left; }
+  .detail-panel { padding:20px 18px 20px; }
+  .evid-list { flex-direction:column; }
+  .copy-box-head { flex-direction:column; gap:4px; }
+}
+@media(max-width:420px) {
+  .chips { flex-direction:column; align-items:center; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<section class="hero">
+  <div class="brand">
+    <span class="brand-icon">
+      <svg width="17" height="17" viewBox="0 0 17 17" fill="none">
+        <path d="M3.5 13L8.5 3.5L13.5 13" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5.8 10H11.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand-name">路径卡 PathCard</span>
+    <span class="brand-tag">/ 知乎黑客松 S3</span>
+  </div>
+
+  <div class="eyebrow">卡住了？看前人怎么过的</div>
+  <h1>邮件发了三轮，<br>对方像消失一样。</h1>
+  <p class="lede">描述你的困境，路径卡从知乎的真实经验里，找出一条前人走通过的路径。每一级都能点开原话，每一级都能生成对应的跟进文案。</p>
+
+  <div class="search-wrap">
+    <input id="q" type="text" placeholder="例：德国 deal 网站红人，开发信发了不回复…" autocomplete="off" />
+    <button class="search-btn" id="go">生成路径卡</button>
+  </div>
+  <div class="chips" id="chips">
+    <span class="chip">红人开发信不回复</span>
+    <span class="chip">海外网红合作没回应</span>
+    <span class="chip">寄样后达人一直不发内容</span>
+  </div>
+
+  <div class="load-bar" id="loadBar">
+    <div class="load-track"><div class="load-fill"></div></div>
+    <div class="load-label" id="loadLabel">正在匹配前人的经历…</div>
+  </div>
+  <div class="notice" id="notice"><span class="n-ic"></span><span id="noticeText"></span></div>
+</section>
+
+<div class="pains-section" id="painsSection">
+  <div class="pains-title">这不是你一个人的问题</div>
+  <div class="pain-row" id="painRow"></div>
+</div>
+
+<div class="result-wrap" id="resultWrap" style="display:none">
+  <div class="divider"></div>
+  <div class="scene-meta">
+    <span class="lbl" id="srcBadge">已核验证据库</span>
+    <h2 id="sceneTitle"></h2>
+  </div>
+  <div class="rail" id="rail"></div>
+  <div class="detail-panel" id="detailPanel"></div>
+  <div class="tip-row" id="tipRow" style="display:none"></div>
+</div>
+
+<footer>
+  路径卡 PathCard · 知乎黑客松 S3 · AI × 出海赛道<br>
+  证据来自 <a href="https://developer.zhihu.com" target="_blank" rel="noopener">知乎开放平台</a> 接口检索与跳境电商社区真实原帖。每条路径均标注原作者、日期与可点开链接，不做改写。
+</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PATHCARD_DATA = {"scene":{"id":"influencer-no-reply","title":"红人/达人开发信发了不回复","aliases":["红人不回复","网红不回复","达人不回复","开发信不回复","KOL 不回复","邮件没人理","influencer no reply"],"summary":"出海卖家联系海外红人/达人，开发信发了又发，对方像消失一样。这个问题在跨境社区从 2017 问到 2025，有人花 1700 美元发 500 个网红只收到 90 个回复。"},"levels":[{"level":1,"action":"频道留言","oneLine":"邮箱不回，就去红人的社媒频道底下留言。","detail":"红人的邮箱常常没看或进了垃圾箱，但他们一般都会看自己频道下的粉丝评论。在 YouTube / Instagram / TikTok 的视频或帖子下直接留言，命中率往往比邮件高。","primarySource":{"quote":"我们之前也有试过几次邮箱一直不回复，在频道上面留言，网红回复的","author":"Andy南溪","location":"深圳","date":"2025-12-22","url":"https://www.wearesellers.com/question/114074","verifiedHttp":200},"liveEvidence":[{"title":"6000+字海外KOL红人营销实操经验,手把手教学","author":"Stephanie","date":"2024-08-02","url":"https://zhuanlan.zhihu.com/p/437691563","votes":257,"comments":69,"snippet":"2）放入想合作的平台名称，比如YouTube product review"},{"title":"红人不回复你?这样联系红人效率高!","author":"Peggy","date":"2020-04-07","url":"https://zhuanlan.zhihu.com/p/31950292","votes":35,"comments":7,"snippet":"直接去instagram或者youtube上找红人，这种方法仅试用于查找一般的红人"}]},{"level":2,"action":"电话直联","oneLine":"频道也不回，用寄样时留的电话和地址直接打过去。","detail":"做产品置换/寄样合作时，红人通常会留电话和收货地址。频道留言无效时，直接打电话是比继续发邮件更有效的一步，因为它跳过了所有会被忽略的异步渠道。","primarySource":{"quote":"如果频道留言不回复，那可以试试直接打电话，一般寄样的时候都会有网红的电话跟地址","author":"Andy南溪","location":"深圳","date":"2025-12-22","url":"https://www.wearesellers.com/question/114074","verifiedHttp":200},"liveEvidence":[{"title":"抖音达人分销底层逻辑","author":"思考日记","date":"2024-01-20","url":"https://zhuanlan.zhihu.com/p/678912195","votes":41,"comments":1,"snippet":"当然了，除了调整话术之外，前面也说了，如果是有电话的，就直接电话联系，不要怕打扰达人，既然达人在精选联盟后台留了电话的，就已经做好了被持续骚扰的准备"},{"title":"红人不回复你?这样联系红人效率高!","author":"Peggy","date":"2020-04-07","url":"https://zhuanlan.zhihu.com/p/31950292","votes":35,"comments":7,"snippet":"另外，很多红人会在个人主页上标明DM for Collaboration, 或者标明可以通过WhatsApp，Messenger，Snapchat等联系"}]},{"level":3,"action":"正式不履行通知函","oneLine":"长期不回应、已寄样未发内容的，发一封正式的不履行通知函，给 3–5 个工作日回复期限。","detail":"这是最后一级，适用于已经产品置换、对方收了样品却长期不发约定内容、且各渠道都联系不上的情况。帖子作者跟进了大半年无果，发出这封函件后对方立刻回复。函件以法务口吻陈述事实、给出回复期限、声明保留法律手段。","primarySource":{"quote":"跟进了都有大半年多……后来实在是没有办法了就发了下面的邮件，立刻就回复了","author":"Andy南溪","location":"深圳","date":"2025-12-22","url":"https://www.wearesellers.com/question/114074","verifiedHttp":200},"liveEvidence":[{"title":"海外网红跑单、失联违约解决办法","author":"Nox聚星","date":"2024-05-27","url":"https://zhuanlan.zhihu.com/p/700103338","votes":1,"comments":0,"snippet":"尽可能签订合同，拟好各种条款，让网红签字，这个合同是有法律效力的，海外网红都比较重视，会对网红具有约束力","note":"curl 返回 403 为知乎反爬，内容来自官方 global_search 接口返回"}],"template":{"lang":"en","note":"逐字来自帖子作者真实发出并立刻收到回复的那封。原帖有三处笔误（Tittel、within three 3-5、末句缺主语），已修正为 Title / within 3-5 business days / 补回 We，结构与语气原样保留。","body":"Title: Formal Notice of Non-Performance from Brand [BRAND]\n\nWe are reaching out as legal counsel for [BRAND] regarding our collaboration agreement. As you are aware, [BRAND] delivered the product to you on [DATE], as part of our product-exchange collaboration, with the understanding that the agreed content would be published.\n\nRegrettably, we have not yet received the promised content, and despite multiple attempts to contact you, we have not received any response. This lack of communication is concerning, and we would like to resolve this matter promptly.\n\nThis letter serves as a formal notice of non-performance. We kindly request that you respond within 3-5 business days from the date of this email to confirm how you intend to address this issue.\n\nIf we do not receive a response within this timeframe, [BRAND] will have no choice but to pursue all available legal remedies, including initiating formal legal action in the appropriate jurisdiction.\n\nPlease understand that we take our contractual obligations seriously and are prepared to take necessary steps to resolve this matter if needed. This is your final opportunity to settle the issue amicably.\n\nThank you for your immediate attention to this matter. We look forward to your prompt reply."}}],"tip":{"attachTo":1,"text":"发信之前先提高触达质量：用 Hunter 找到红人真实邮箱，用 mail-tester 检查你的邮件会不会进垃圾箱。进箱率低时，再漂亮的话术也没人看到。","author":"雪球大大","url":"https://www.wearesellers.com/question/62188","verifiedHttp":200},"painQuotes":[{"quote":"亚马逊女装卖家，花费1700刀自己联系网红推广没有一点效果……发了500多个网红…有回复90个…花费1700刀…基本没效果","author":"shirleyan","date":"2025-09-17","url":"https://www.wearesellers.com/question/110058"},{"quote":"不懂就问，联系FB红人群主，一直不回复我消息怎么办？什么话术的回复率高？","author":"匿名","date":"2022-04-13","url":"https://www.wearesellers.com/question/56358"},{"quote":"求问大家如何联系德国的deal网站，尤其是mydealz的红人？","author":"一脸郁闷","date":"2017-02-20","url":"https://www.wearesellers.com/question/2736"}],"meta":{"builtAt":"2026-12-06","dataSource":"三级路径来自知无不言社区逐字原帖（curl 校验 200）；同类佐证来自知乎开放平台 zhihu_search / global_search 接口实时检索结果","note":"静态版：证据库已在构建时固化，无运行时接口依赖"},"copy":{"1":{"title":"频道留言 / 公开评论","note":"在红人的 YouTube / Instagram / TikTok 内容下公开留言。短、具体、不施压，先让对方看见你这个人。","body":"Hi [NAME], I'm from [BRAND] — we shipped you the [PRODUCT] a while back and I've been following your content since.\n\nI know inboxes get buried, so I wanted to reach out where you'd actually see it: we'd still love to feature the [PRODUCT] in one of your videos if the timing works for you.\n\nIf it's easier, just reply here or drop me a line at [YOUR EMAIL] — happy to make it simple on your end.\n\nThanks for the great work either way.\n— [YOUR NAME], [BRAND]"},"2":{"title":"电话直联脚本","note":"寄样合作时红人通常留了电话。频道留言也不回时，直接打过去。下面是开口脚本，以及打不通时的语音留言。","body":"【电话开场】\nHi [NAME], this is [YOUR NAME] from [BRAND]. I sent you a [PRODUCT] for a review a few weeks ago — I'm calling because I haven't been able to reach you by email or comments, and I wanted to make sure it arrived and you had everything you needed.\n\n【如果对方接了】\nNo pressure at all — I just wanted to check if the collaboration is still something you're interested in, and if there's anything blocking it on your side.\n\n【如果没人接 · 语音留言】\nHi [NAME], [YOUR NAME] from [BRAND] here. I shipped you a [PRODUCT] on [DATE] and wanted to follow up on the review we agreed on. Please call me back at [YOUR PHONE] or email [YOUR EMAIL] when you have a moment. Thanks!"},"3":{"title":"正式不履行通知函","note":"最后一级。适用于已寄样、对方长期不发约定内容、各渠道都联系不上的情况。这封模板逐字来自帖子里真实发出并立刻收到回复的那封（已修正原帖笔误，结构语气保留）。","body":"Title: Formal Notice of Non-Performance from Brand [BRAND]\n\nWe are reaching out as legal counsel for [BRAND] regarding our collaboration agreement. As you are aware, [BRAND] delivered the product to you on [DATE], as part of our product-exchange collaboration, with the understanding that the agreed content would be published.\n\nRegrettably, we have not yet received the promised content, and despite multiple attempts to contact you, we have not received any response. This lack of communication is concerning, and we would like to resolve this matter promptly.\n\nThis letter serves as a formal notice of non-performance. We kindly request that you respond within 3-5 business days from the date of this email to confirm how you intend to address this issue.\n\nIf we do not receive a response within this timeframe, [BRAND] will have no choice but to pursue all available legal remedies, including initiating formal legal action in the appropriate jurisdiction.\n\nPlease understand that we take our contractual obligations seriously and are prepared to take necessary steps to resolve this matter if needed. This is your final opportunity to settle the issue amicably.\n\nThank you for your immediate attention to this matter. We look forward to your prompt reply."}}};
+</script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const D = PATHCARD_DATA;
+
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 1900);
+  }
+
+  const PROBES = ['\u7ea2\u4eba','\u7f51\u7ea2','\u8fbe\u4eba','kol','influencer','\u5f00\u53d1\u4fe1','\u4e0d\u56de\u590d','\u6ca1\u56de','\u4e0d\u56de','\u6ca1\u4eba\u7406','\u6ca1\u7406','\u6d88\u5931','\u5df2\u8bfb\u4e0d\u56de','\u90ae\u4ef6','\u5f00\u53d1','\u89e6\u8fbe'];
+  function matchScene(q) {
+    const s = String(q || '').toLowerCase();
+    return !!s.trim() && PROBES.some(p => s.includes(p));
+  }
+
+  function renderPains() {
+    $('painRow').innerHTML = D.painQuotes.map(p =>
+      '<div class="pain-card"><div class="pq">\u201c' + esc(p.quote) + '\u201d</div>' +
+      '<div class="pm">' + esc(p.author) + ' \u00b7 ' + esc(p.date) +
+      ' \u00b7 <a href="' + esc(p.url) + '" target="_blank" rel="noopener">\u539f\u5e16 \u2197</a></div></div>'
+    ).join('');
+  }
+
+  function showNotice(type, html) {
+    const n = $('notice');
+    n.className = 'notice show ' + type;
+    n.querySelector('.n-ic').textContent = { warn: '!', info: 'i' }[type] || '';
+    $('noticeText').innerHTML = html;
+  }
+
+  function run() {
+    const q = $('q').value.trim();
+    if (!q) { $('q').focus(); toast('\u5148\u63cf\u8ff0\u4e00\u4e0b\u4f60\u5361\u4f4f\u7684\u573a\u666f'); return; }
+    $('loadBar').classList.add('show');
+    $('go').disabled = true;
+    $('resultWrap').style.display = 'none';
+    setTimeout(function () {
+      $('loadBar').classList.remove('show');
+      $('go').disabled = false;
+      render(q);
+    }, 420);
+  }
+
+  function render(query) {
+    if (matchScene(query)) {
+      showNotice('info', '\u5df2\u5339\u914d\u5230\u8be5\u573a\u666f\u7684 <b>3</b> \u7ea7\u5df2\u9a8c\u8bc1\u8def\u5f84\uff0c\u6bcf\u7ea7\u5747\u9644\u771f\u4eba\u539f\u8bdd\u4e0e\u53ef\u70b9\u5f00\u51fa\u5904\u3002');
+    } else {
+      showNotice('info', '\u4f60\u7684\u573a\u666f\u4e0d\u5728\u9996\u7248\u652f\u6301\u8303\u56f4\uff08\u9996\u7248\u4e13\u6ce8\u300c\u7ea2\u4eba\u5f00\u53d1\u4fe1\u4e0d\u56de\u590d\u300d\uff09\uff0c\u4e0b\u65b9\u5c55\u793a\u8be5\u573a\u666f\u7684\u5df2\u9a8c\u8bc1\u8def\u5f84\u4f9b\u53c2\u8003\u3002');
+    }
+    $('sceneTitle').textContent = D.scene.title;
+    $('rail').innerHTML = D.levels.map(function (lv, i) {
+      return '<button class="step' + (i === 0 ? ' active' : '') + '" data-lv="' + lv.level + '" aria-pressed="' + (i === 0) + '">' +
+        '<span class="step-num">' + lv.level + '</span>' +
+        '<div><div class="step-name">' + esc(lv.action) + '</div>' +
+        '<div class="step-line">' + esc(lv.oneLine) + '</div></div></button>';
+    }).join('');
+    if (D.tip) {
+      $('tipRow').style.display = '';
+      $('tipRow').innerHTML = '<b>\u63d0\u793a\uff08\u914d\u5408\u7b2c\u2460\u7ea7\u4f7f\u7528\uff09\uff1a</b>' + esc(D.tip.text) +
+        ' <a href="' + esc(D.tip.url) + '" target="_blank" rel="noopener">\u6765\u6e90\uff1a' + esc(D.tip.author) + ' \u2197</a>';
+    }
+    $('resultWrap').style.display = 'block';
+    $('rail').querySelectorAll('.step').forEach(function (b) {
+      b.addEventListener('click', function () { selectLevel(Number(b.dataset.lv)); });
+    });
+    renderDetail(D.levels[0]);
+    $('resultWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function selectLevel(lv) {
+    $('rail').querySelectorAll('.step').forEach(function (b) {
+      var on = Number(b.dataset.lv) === lv;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    var d = D.levels.find(function (l) { return l.level === lv; });
+    if (d) renderDetail(d);
+  }
+
+  function renderDetail(lv) {
+    var p = lv.primarySource;
+    var h = '<div class="big-quote"><div class="bq-text">\u201c' + esc(p.quote) + '\u201d</div><div class="bq-meta">' +
+      '<span class="who">' + esc(p.author) + '</span>' +
+      (p.location ? '<span>' + esc(p.location) + '</span>' : '') +
+      '<span>' + esc(p.date) + '</span>' +
+      '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">\u539f\u5e16 \u2197</a>' +
+      (p.verifiedHttp === 200 ? '<span class="vtag">\u2713 \u94fe\u63a5\u5df2\u9a8c\u8bc1</span>' : '') +
+      '</div></div>';
+    h += '<p class="det-body">' + esc(lv.detail) + '</p>';
+    if (lv.liveEvidence && lv.liveEvidence.length) {
+      h += '<div class="evid-head">\u77e5\u4e4e\u540c\u7c7b\u7ecf\u9a8c</div><div class="evid-list">';
+      lv.liveEvidence.forEach(function (e) {
+        h += '<div class="evid-card">' +
+          '<div class="ec-title"><a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.title) + ' \u2197</a></div>' +
+          (e.snippet ? '<div class="ec-snip">' + esc(e.snippet) + '</div>' : '') +
+          '<div class="ec-meta"><span>' + esc(e.author) + '</span><span>' + esc(e.date) + '</span>' +
+          '<span class="v">\u8d5e ' + (e.votes || 0) + '</span>' +
+          (e.note ? '<span>' + esc(e.note) + '</span>' : '') +
+          '</div></div>';
+      });
+      h += '</div>';
+    }
+    var mark = ['', '\u2460', '\u2461', '\u2462'][lv.level];
+    h += '<button class="copy-toggle" id="copyToggle" aria-expanded="false">' +
+      '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '\u751f\u6210\u7b2c' + mark + '\u7ea7\u7684\u82f1\u6587\u8ddf\u8fdb\u6587\u6848</button>';
+    h += '<div class="copy-box" id="copyBox"><div class="copy-box-inner">' +
+      '<div class="copy-box-head"><div><div class="cbt" id="cbTitle"></div><div class="cbn" id="cbNote"></div></div></div>' +
+      '<pre id="cbPre"></pre>' +
+      '<div class="copy-box-foot"><button class="btn-sm pri" id="cbCopy">\u590d\u5236\u6587\u6848</button>' +
+      '<button class="btn-sm sec" id="cbClose">\u6536\u8d77</button></div></div></div>';
+    var panel = $('detailPanel');
+    panel.innerHTML = h;
+    panel.classList.add('show');
+    $('copyToggle').addEventListener('click', function () { toggleCopy(lv.level); });
+    $('cbClose').addEventListener('click', closeCopy);
+    $('cbCopy').addEventListener('click', function () {
+      var text = $('cbPre').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(fallbackCopy);
+      } else { fallbackCopy(); }
+      function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      toast('\u5df2\u590d\u5236\uff0c\u7c98\u8d34\u5230\u90ae\u4ef6\u6216\u8bc4\u8bba\u533a\u5373\u53ef');
+    });
+  }
+
+  function toggleCopy(level) {
+    var box = $('copyBox'), tg = $('copyToggle');
+    if (box.classList.contains('open')) { closeCopy(); return; }
+    var c = D.copy[String(level)];
+    if (!c) { toast('\u6587\u6848\u7f3a\u5931'); return; }
+    $('cbTitle').textContent = '\u7b2c ' + level + ' \u7ea7 \u00b7 ' + c.title;
+    $('cbNote').textContent = c.note;
+    $('cbPre').textContent = c.body;
+    box.classList.add('open');
+    tg.classList.add('open');
+    tg.setAttribute('aria-expanded', 'true');
+    setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50);
+  }
+
+  function closeCopy() {
+    var box = $('copyBox'), tg = $('copyToggle');
+    if (!box) return;
+    box.classList.remove('open');
+    tg.classList.remove('open');
+    tg.setAttribute('aria-expanded', 'false');
+  }
+
+  renderPains();
+  $('go').addEventListener('click', run);
+  $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () { $('q').value = c.textContent; run(); });
+  });
+})();
+</script>
+</body>
+</html>
