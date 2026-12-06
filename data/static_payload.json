@@ -1,0 +1,166 @@
+{
+ "scene": {
+  "id": "influencer-no-reply",
+  "title": "红人/达人开发信发了不回复",
+  "aliases": [
+   "红人不回复",
+   "网红不回复",
+   "达人不回复",
+   "开发信不回复",
+   "KOL 不回复",
+   "邮件没人理",
+   "influencer no reply"
+  ],
+  "summary": "出海卖家联系海外红人/达人，开发信发了又发，对方像消失一样。这个问题在跨境社区从 2017 问到 2025，有人花 1700 美元发 500 个网红只收到 90 个回复。"
+ },
+ "levels": [
+  {
+   "level": 1,
+   "action": "频道留言",
+   "oneLine": "邮箱不回，就去红人的社媒频道底下留言。",
+   "detail": "红人的邮箱常常没看或进了垃圾箱，但他们一般都会看自己频道下的粉丝评论。在 YouTube / Instagram / TikTok 的视频或帖子下直接留言，命中率往往比邮件高。",
+   "primarySource": {
+    "quote": "我们之前也有试过几次邮箱一直不回复，在频道上面留言，网红回复的",
+    "author": "Andy南溪",
+    "location": "深圳",
+    "date": "2025-12-22",
+    "url": "https://www.wearesellers.com/question/114074",
+    "verifiedHttp": 200
+   },
+   "liveEvidence": [
+    {
+     "title": "6000+字海外KOL红人营销实操经验,手把手教学",
+     "author": "Stephanie",
+     "date": "2024-08-02",
+     "url": "https://zhuanlan.zhihu.com/p/437691563",
+     "votes": 257,
+     "comments": 69,
+     "snippet": "2）放入想合作的平台名称，比如YouTube product review"
+    },
+    {
+     "title": "红人不回复你?这样联系红人效率高!",
+     "author": "Peggy",
+     "date": "2020-04-07",
+     "url": "https://zhuanlan.zhihu.com/p/31950292",
+     "votes": 35,
+     "comments": 7,
+     "snippet": "直接去instagram或者youtube上找红人，这种方法仅试用于查找一般的红人"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "action": "电话直联",
+   "oneLine": "频道也不回，用寄样时留的电话和地址直接打过去。",
+   "detail": "做产品置换/寄样合作时，红人通常会留电话和收货地址。频道留言无效时，直接打电话是比继续发邮件更有效的一步，因为它跳过了所有会被忽略的异步渠道。",
+   "primarySource": {
+    "quote": "如果频道留言不回复，那可以试试直接打电话，一般寄样的时候都会有网红的电话跟地址",
+    "author": "Andy南溪",
+    "location": "深圳",
+    "date": "2025-12-22",
+    "url": "https://www.wearesellers.com/question/114074",
+    "verifiedHttp": 200
+   },
+   "liveEvidence": [
+    {
+     "title": "抖音达人分销底层逻辑",
+     "author": "思考日记",
+     "date": "2024-01-20",
+     "url": "https://zhuanlan.zhihu.com/p/678912195",
+     "votes": 41,
+     "comments": 1,
+     "snippet": "当然了，除了调整话术之外，前面也说了，如果是有电话的，就直接电话联系，不要怕打扰达人，既然达人在精选联盟后台留了电话的，就已经做好了被持续骚扰的准备"
+    },
+    {
+     "title": "红人不回复你?这样联系红人效率高!",
+     "author": "Peggy",
+     "date": "2020-04-07",
+     "url": "https://zhuanlan.zhihu.com/p/31950292",
+     "votes": 35,
+     "comments": 7,
+     "snippet": "另外，很多红人会在个人主页上标明DM for Collaboration, 或者标明可以通过WhatsApp，Messenger，Snapchat等联系"
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "action": "正式不履行通知函",
+   "oneLine": "长期不回应、已寄样未发内容的，发一封正式的不履行通知函，给 3–5 个工作日回复期限。",
+   "detail": "这是最后一级，适用于已经产品置换、对方收了样品却长期不发约定内容、且各渠道都联系不上的情况。帖子作者跟进了大半年无果，发出这封函件后对方立刻回复。函件以法务口吻陈述事实、给出回复期限、声明保留法律手段。",
+   "primarySource": {
+    "quote": "跟进了都有大半年多……后来实在是没有办法了就发了下面的邮件，立刻就回复了",
+    "author": "Andy南溪",
+    "location": "深圳",
+    "date": "2025-12-22",
+    "url": "https://www.wearesellers.com/question/114074",
+    "verifiedHttp": 200
+   },
+   "liveEvidence": [
+    {
+     "title": "海外网红跑单、失联违约解决办法",
+     "author": "Nox聚星",
+     "date": "2024-05-27",
+     "url": "https://zhuanlan.zhihu.com/p/700103338",
+     "votes": 1,
+     "comments": 0,
+     "snippet": "尽可能签订合同，拟好各种条款，让网红签字，这个合同是有法律效力的，海外网红都比较重视，会对网红具有约束力",
+     "note": "curl 返回 403 为知乎反爬，内容来自官方 global_search 接口返回"
+    }
+   ],
+   "template": {
+    "lang": "en",
+    "note": "逐字来自帖子作者真实发出并立刻收到回复的那封。原帖有三处笔误（Tittel、within three 3-5、末句缺主语），已修正为 Title / within 3-5 business days / 补回 We，结构与语气原样保留。",
+    "body": "Title: Formal Notice of Non-Performance from Brand [BRAND]\n\nWe are reaching out as legal counsel for [BRAND] regarding our collaboration agreement. As you are aware, [BRAND] delivered the product to you on [DATE], as part of our product-exchange collaboration, with the understanding that the agreed content would be published.\n\nRegrettably, we have not yet received the promised content, and despite multiple attempts to contact you, we have not received any response. This lack of communication is concerning, and we would like to resolve this matter promptly.\n\nThis letter serves as a formal notice of non-performance. We kindly request that you respond within 3-5 business days from the date of this email to confirm how you intend to address this issue.\n\nIf we do not receive a response within this timeframe, [BRAND] will have no choice but to pursue all available legal remedies, including initiating formal legal action in the appropriate jurisdiction.\n\nPlease understand that we take our contractual obligations seriously and are prepared to take necessary steps to resolve this matter if needed. This is your final opportunity to settle the issue amicably.\n\nThank you for your immediate attention to this matter. We look forward to your prompt reply."
+   }
+  }
+ ],
+ "tip": {
+  "attachTo": 1,
+  "text": "发信之前先提高触达质量：用 Hunter 找到红人真实邮箱，用 mail-tester 检查你的邮件会不会进垃圾箱。进箱率低时，再漂亮的话术也没人看到。",
+  "author": "雪球大大",
+  "url": "https://www.wearesellers.com/question/62188",
+  "verifiedHttp": 200
+ },
+ "painQuotes": [
+  {
+   "quote": "亚马逊女装卖家，花费1700刀自己联系网红推广没有一点效果……发了500多个网红…有回复90个…花费1700刀…基本没效果",
+   "author": "shirleyan",
+   "date": "2025-09-17",
+   "url": "https://www.wearesellers.com/question/110058"
+  },
+  {
+   "quote": "不懂就问，联系FB红人群主，一直不回复我消息怎么办？什么话术的回复率高？",
+   "author": "匿名",
+   "date": "2022-04-13",
+   "url": "https://www.wearesellers.com/question/56358"
+  },
+  {
+   "quote": "求问大家如何联系德国的deal网站，尤其是mydealz的红人？",
+   "author": "一脸郁闷",
+   "date": "2017-02-20",
+   "url": "https://www.wearesellers.com/question/2736"
+  }
+ ],
+ "meta": {
+  "builtAt": "2026-12-06",
+  "dataSource": "三级路径来自知无不言社区逐字原帖（curl 校验 200）；同类佐证来自知乎开放平台 zhihu_search / global_search 接口实时检索结果",
+  "note": "静态版：证据库已在构建时固化，无运行时接口依赖"
+ },
+ "copy": {
+  "1": {
+   "title": "频道留言 / 公开评论",
+   "note": "在红人的 YouTube / Instagram / TikTok 内容下公开留言。短、具体、不施压，先让对方看见你这个人。",
+   "body": "Hi [NAME], I'm from [BRAND] — we shipped you the [PRODUCT] a while back and I've been following your content since.\n\nI know inboxes get buried, so I wanted to reach out where you'd actually see it: we'd still love to feature the [PRODUCT] in one of your videos if the timing works for you.\n\nIf it's easier, just reply here or drop me a line at [YOUR EMAIL] — happy to make it simple on your end.\n\nThanks for the great work either way.\n— [YOUR NAME], [BRAND]"
+  },
+  "2": {
+   "title": "电话直联脚本",
+   "note": "寄样合作时红人通常留了电话。频道留言也不回时，直接打过去。下面是开口脚本，以及打不通时的语音留言。",
+   "body": "【电话开场】\nHi [NAME], this is [YOUR NAME] from [BRAND]. I sent you a [PRODUCT] for a review a few weeks ago — I'm calling because I haven't been able to reach you by email or comments, and I wanted to make sure it arrived and you had everything you needed.\n\n【如果对方接了】\nNo pressure at all — I just wanted to check if the collaboration is still something you're interested in, and if there's anything blocking it on your side.\n\n【如果没人接 · 语音留言】\nHi [NAME], [YOUR NAME] from [BRAND] here. I shipped you a [PRODUCT] on [DATE] and wanted to follow up on the review we agreed on. Please call me back at [YOUR PHONE] or email [YOUR EMAIL] when you have a moment. Thanks!"
+  },
+  "3": {
+   "title": "正式不履行通知函",
+   "note": "最后一级。适用于已寄样、对方长期不发约定内容、各渠道都联系不上的情况。这封模板逐字来自帖子里真实发出并立刻收到回复的那封（已修正原帖笔误，结构语气保留）。",
+   "body": "Title: Formal Notice of Non-Performance from Brand [BRAND]\n\nWe are reaching out as legal counsel for [BRAND] regarding our collaboration agreement. As you are aware, [BRAND] delivered the product to you on [DATE], as part of our product-exchange collaboration, with the understanding that the agreed content would be published.\n\nRegrettably, we have not yet received the promised content, and despite multiple attempts to contact you, we have not received any response. This lack of communication is concerning, and we would like to resolve this matter promptly.\n\nThis letter serves as a formal notice of non-performance. We kindly request that you respond within 3-5 business days from the date of this email to confirm how you intend to address this issue.\n\nIf we do not receive a response within this timeframe, [BRAND] will have no choice but to pursue all available legal remedies, including initiating formal legal action in the appropriate jurisdiction.\n\nPlease understand that we take our contractual obligations seriously and are prepared to take necessary steps to resolve this matter if needed. This is your final opportunity to settle the issue amicably.\n\nThank you for your immediate attention to this matter. We look forward to your prompt reply."
+  }
+ }
+}

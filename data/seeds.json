@@ -1,0 +1,86 @@
+{
+  "_meta": {
+    "description": "路径卡 PathCard 种子数据。三级路径来自知无不言社区逐字原帖（curl 校验 200），知乎补充经验来自知乎搜索 API 实时检索。所有条目均带可点开的真实 URL、作者、日期。挂不上出处的不收录。",
+    "verified_at": "2026-12-06",
+    "scene": "红人/达人开发信发了不回复"
+  },
+  "scene": {
+    "id": "influencer-no-reply",
+    "title": "红人/达人开发信发了不回复",
+    "aliases": ["红人不回复", "网红不回复", "达人不回复", "开发信不回复", "KOL 不回复", "邮件没人理", "influencer no reply"],
+    "summary": "出海卖家联系海外红人/达人，开发信发了又发，对方像消失一样。这个问题在跨境社区从 2017 问到 2025，有人花 1700 美元发 500 个网红只收到 90 个回复。"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "action": "频道留言",
+      "oneLine": "邮箱不回，就去红人的社媒频道底下留言。",
+      "detail": "红人的邮箱常常没看或进了垃圾箱，但他们一般都会看自己频道下的粉丝评论。在 YouTube / Instagram / TikTok 的视频或帖子下直接留言，命中率往往比邮件高。",
+      "quote": "我们之前也有试过几次邮箱一直不回复，在频道上面留言，网红回复的",
+      "author": "Andy南溪",
+      "location": "深圳",
+      "date": "2025-12-22",
+      "url": "https://www.wearesellers.com/question/114074",
+      "sourceType": "cross_border_forum",
+      "verifiedHttp": 200
+    },
+    {
+      "level": 2,
+      "action": "电话直联",
+      "oneLine": "频道也不回，用寄样时留的电话和地址直接打过去。",
+      "detail": "做产品置换/寄样合作时，红人通常会留电话和收货地址。频道留言无效时，直接打电话是比继续发邮件更有效的一步，因为它跳过了所有会被忽略的异步渠道。",
+      "quote": "如果频道留言不回复，那可以试试直接打电话，一般寄样的时候都会有网红的电话跟地址",
+      "author": "Andy南溪",
+      "location": "深圳",
+      "date": "2025-12-22",
+      "url": "https://www.wearesellers.com/question/114074",
+      "sourceType": "cross_border_forum",
+      "verifiedHttp": 200
+    },
+    {
+      "level": 3,
+      "action": "正式不履行通知函",
+      "oneLine": "长期不回应、已寄样未发内容的，发一封正式的不履行通知函，给 3–5 个工作日回复期限。",
+      "detail": "这是最后一级，适用于已经产品置换、对方收了样品却长期不发约定内容、且各渠道都联系不上的情况。帖子作者跟进了大半年无果，发出这封函件后对方立刻回复。函件以法务口吻陈述事实、给出回复期限、声明保留法律手段。",
+      "quote": "跟进了都有大半年多……后来实在是没有办法了就发了下面的邮件，立刻就回复了",
+      "author": "Andy南溪",
+      "location": "深圳",
+      "date": "2025-12-22",
+      "url": "https://www.wearesellers.com/question/114074",
+      "sourceType": "cross_border_forum",
+      "verifiedHttp": 200,
+      "template": {
+        "lang": "en",
+        "note": "逐字来自帖子作者真实发出并立刻收到回复的那封。原帖有三处笔误（Tittel、within three 3-5、末句缺主语），已修正为 Title / within 3-5 business days / 补回 We，结构与语气原样保留。",
+        "body": "Title: Formal Notice of Non-Performance from Brand [BRAND]\n\nWe are reaching out as legal counsel for [BRAND] regarding our collaboration agreement. As you are aware, [BRAND] delivered the product to you on [DATE], as part of our product-exchange collaboration, with the understanding that the agreed content would be published.\n\nRegrettably, we have not yet received the promised content, and despite multiple attempts to contact you, we have not received any response. This lack of communication is concerning, and we would like to resolve this matter promptly.\n\nThis letter serves as a formal notice of non-performance. We kindly request that you respond within 3-5 business days from the date of this email to confirm how you intend to address this issue.\n\nIf we do not receive a response within this timeframe, [BRAND] will have no choice but to pursue all available legal remedies, including initiating formal legal action in the appropriate jurisdiction.\n\nPlease understand that we take our contractual obligations seriously and are prepared to take necessary steps to resolve this matter if needed. This is your final opportunity to settle the issue amicably.\n\nThank you for your immediate attention to this matter. We look forward to your prompt reply."
+      }
+    }
+  ],
+  "tip": {
+    "attachTo": 1,
+    "text": "发信之前先提高触达质量：用 Hunter 找到红人真实邮箱，用 mail-tester 检查你的邮件会不会进垃圾箱。进箱率低时，再漂亮的话术也没人看到。",
+    "author": "雪球大大",
+    "url": "https://www.wearesellers.com/question/62188",
+    "verifiedHttp": 200
+  },
+  "painQuotes": [
+    {
+      "quote": "亚马逊女装卖家，花费1700刀自己联系网红推广没有一点效果……发了500多个网红…有回复90个…花费1700刀…基本没效果",
+      "author": "shirleyan",
+      "date": "2025-09-17",
+      "url": "https://www.wearesellers.com/question/110058"
+    },
+    {
+      "quote": "不懂就问，联系FB红人群主，一直不回复我消息怎么办？什么话术的回复率高？",
+      "author": "匿名",
+      "date": "2022-04-13",
+      "url": "https://www.wearesellers.com/question/56358"
+    },
+    {
+      "quote": "求问大家如何联系德国的deal网站，尤其是mydealz的红人？",
+      "author": "一脸郁闷",
+      "date": "2017-02-20",
+      "url": "https://www.wearesellers.com/question/2736"
+    }
+  ]
+}
